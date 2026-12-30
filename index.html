@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Полярные маршруты · НИР</title>
+  </head>
+  <body>
+    <header>
+      <svg
+        width="37"
+        height="37"
+        viewBox="0 0 40 40"
+        fill="none"
+        stroke="#52e3cc"
+        stroke-width="1.7"
+      >
+        <circle cx="20" cy="20" r="15" />
+        <ellipse cx="20" cy="20" rx="7" ry="15" transform="rotate(32 20 20)" />
+        <path d="M4 23 Q16 10 35 15 M6 27 Q20 19 34 24" />
+        <circle cx="32" cy="14" r="3" fill="#52e3cc" /></svg
+      ><b>Полярные маршруты</b><span>Экспериментальный стенд</span
+      ><button id="csv" disabled>↓　Экспорт CSV</button>
+    </header>
+    <main>
+      <aside>
+        <div class="row">
+          <h2>Параметры</h2>
+          <button id="reset">↺ Сбросить</button>
+        </div>
+        <label
+          >Сценарий<select id="scene">
+            <option>Северная Атлантика · #6965</option>
+            <option>Дуга за 85°</option>
+            <option>Меридиан · #7578</option>
+            <option>Полярная зона · #6072</option>
+            <option>Антимеридиан</option>
+            <option>Высокий зум · 84°</option>
+            <option>Свои координаты</option>
+          </select></label
+        >
+        <div class="coords">
+          <span></span><span>Долгота</span><span>Широта</span> <b>A</b
+          ><input aria-label="Долгота A" id="ax" /><input
+            aria-label="Широта A"
+            id="ay"
+          />
+          <b>B</b><input aria-label="Долгота B" id="bx" /><input
+            aria-label="Широта B"
+            id="by"
+          />
+        </div>
+        <hr />
+        <label
+          >Метод аппроксимации<select id="method">
+            <option value="raw">Только исходные точки</option>
+            <option value="km">Шаг в километрах</option>
+            <option value="deg">Угловой шаг</option>
+            <option value="zoom">По масштабу портала</option>
+            <option value="adaptive">По отклонению в пикселях</option>
+          </select></label
+        >
+        <label id="parameter"
+          ><span id="unit"></span><input id="value" type="number"
+        /></label>
+        <label
+          >Отрисовка<select id="mode">
+            <option value="native">MapLibre · GeoJSON</option>
+            <option value="canvas">Canvas 2D</option>
+            <option value="gl">WebGL 2 · экранные координаты</option>
+          </select></label
+        >
+        <label class="row">Масштаб <output id="zoomVal"></output></label
+        ><input
+          id="zoom"
+          aria-label="Масштаб"
+          type="range"
+          min="0"
+          max="18"
+          step=".01"
+        />
+        <label class="row"
+          >Маршрутов
+          <input id="amount" type="number" min="1" max="1000" value="1"
+        /></label>
+        <hr />
+        <label class="toggle"
+          ><input id="reference" type="checkbox" checked />Эталонная
+          ортодромия</label
+        >
+        <label class="toggle"
+          ><input id="nodes" type="checkbox" checked />Вершины разбиения</label
+        >
+        <label class="toggle"
+          ><input id="grid" type="checkbox" checked />Координатная сетка</label
+        >
+      </aside>
+      <section>
+        <div id="view">
+          <div id="map"></div>
+          <canvas id="gpu"></canvas><canvas id="overlay"></canvas>
+          <div id="legend">
+            <i></i>Маршрут A–B <span id="refKey"><i></i>Эталон</span>
+          </div>
+          <div id="camera"></div>
+          <div id="note"></div>
+          <small>Natural Earth · MapLibre 6.15.0</small>
+        </div>
+        <footer>
+          <div>Макс. ошибка<strong id="max">—</strong></div>
+          <div>RMSE<strong id="rms">—</strong></div>
+          <div>Вершины A–B<strong id="vertices">—</strong></div>
+          <div>Построение всех<strong id="time">—</strong></div>
+          <p id="info"></p>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
